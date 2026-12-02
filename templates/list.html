@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="top"><h1 style="margin:0">{{ cfg.title }}</h1>
+  <form method="get"><input name="q" value="{{ q }}" placeholder="ค้นหา..."><button class="btn g">ค้นหา</button>
+  <a class="btn" href="{{ url_for('add', name=name) }}">+ เพิ่มข้อมูล</a></form></div>
+<div class="card" style="overflow-x:auto">
+<table>
+  <tr>{% if rows %}{% for col in rows[0].keys()[1:] %}<th>{{ col }}</th>{% endfor %}{% endif %}<th style="width:140px">จัดการ</th></tr>
+  {% for r in rows %}<tr>
+    {% for col in r.keys()[1:] %}<td>
+      {% if col in ('สถานะ','ความเร่งด่วน') %}<span class="badge b-{{ r[col] }}">{{ r[col] }}</span>{% else %}{{ r[col] if r[col] is not none else '-' }}{% endif %}</td>{% endfor %}
+    <td><a class="btn y s" href="{{ url_for('edit', name=name, id=r['id']) }}">แก้ไข</a>
+      <form method="post" action="{{ url_for('delete', name=name, id=r['id']) }}" style="display:inline" onsubmit="return confirm('ยืนยันการลบ?')">
+      <button class="btn r s">ลบ</button></form></td></tr>
+  {% else %}<tr><td colspan="9">ไม่พบข้อมูล</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

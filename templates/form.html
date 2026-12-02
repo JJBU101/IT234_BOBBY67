@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'แก้ไข' if row else 'เพิ่ม' }}{{ cfg.title }}</h1>
+<div class="card" style="max-width:640px">
+<form method="post">
+{% for col, label, typ, required, fk in cfg.fields %}
+  <label>{{ label }} {% if required %}<span class="req">*</span>{% endif %}</label>
+  {% set val = row[col] if row else (today if col == 'request_date' else '') %}
+  {% if typ == 'select' %}
+    <select name="{{ col }}" {{ 'required' if required }}><option value="">-- เลือก --</option>
+    {% for o in options[col] %}<option value="{{ o[0] }}" {{ 'selected' if val|string == o[0]|string }}>{{ o[1] }}</option>{% endfor %}</select>
+  {% elif typ.startswith('choice:') %}
+    <select name="{{ col }}">{% for o in typ[7:].split(',') %}<option {{ 'selected' if (val or ('ปานกลาง' if col=='priority' else 'รอดำเนินการ')) == o }}>{{ o }}</option>{% endfor %}</select>
+  {% elif typ == 'textarea' %}
+    <textarea name="{{ col }}" rows="3" {{ 'required' if required }}>{{ val if val is not none }}</textarea>
+  {% else %}
+    <input type="{{ typ }}" name="{{ col }}" value="{{ val if val is not none }}" {{ 'required' if required }}>
+  {% endif %}
+{% endfor %}
+<p style="margin-top:18px"><button class="btn">บันทึก</button> <a class="btn g" href="{{ url_for('list_page', name=name) }}">ยกเลิก</a></p>
+</form></div>
+{% endblock %}

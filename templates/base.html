@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ระบบแจ้งซ่อมครุภัณฑ์{% endblock %}</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:'Sarabun','Noto Sans Thai','Loma',Tahoma,sans-serif;background:#f3f5f9;color:#1f2937}
+nav{background:#1e3a5f;padding:0 24px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+nav .brand{color:#fff;font-weight:700;margin-right:20px;padding:14px 0}
+nav a{color:#cbd5e1;text-decoration:none;padding:14px 12px;font-size:15px} nav a:hover,nav a.on{color:#fff;background:#2c5282}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+h1{font-size:24px;margin:0 0 16px} h2{font-size:17px;margin:0 0 12px}
+.card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.stat{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:5px solid #2c5282}
+.stat b{display:block;font-size:30px;color:#1e3a5f}.stat span{color:#6b7280;font-size:14px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+table{width:100%;border-collapse:collapse;font-size:14px} th{background:#e8eef7;text-align:left}
+th,td{padding:9px 10px;border-bottom:1px solid #e5e7eb}
+.btn{display:inline-block;padding:7px 14px;border-radius:6px;border:0;background:#2c5282;color:#fff;text-decoration:none;font-size:14px;cursor:pointer;font-family:inherit}
+.btn.g{background:#6b7280}.btn.r{background:#c53030}.btn.y{background:#d69e2e}.btn.s{padding:4px 10px;font-size:13px}
+.bar{height:14px;background:#2c5282;border-radius:4px;display:inline-block;vertical-align:middle}
+.badge{padding:2px 9px;border-radius:99px;font-size:12px;color:#fff}
+.b-รอดำเนินการ{background:#d69e2e}.b-กำลังซ่อม{background:#3182ce}.b-เสร็จสิ้น{background:#38a169}
+.b-สูง{background:#c53030}.b-ปานกลาง{background:#dd6b20}.b-ต่ำ{background:#718096}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:14px}.flash.ok{background:#c6f6d5;color:#22543d}.flash.err{background:#fed7d7;color:#822727}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px} .req{color:#c53030}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e0;border-radius:6px;font-family:inherit;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top form{display:flex;gap:6px}.top input{width:220px}
+</style>
+</head>
+<body>
+<nav><span class="brand">🔧 ระบบแจ้งซ่อมครุภัณฑ์</span>
+<a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.endpoint=='dashboard' }}">Dashboard</a>
+{% for key, t in tables.items() %}<a href="{{ url_for('list_page', name=key) }}" class="{{ 'on' if name==key }}">{{ t.title }}</a>{% endfor %}
+</nav>
+<main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+</body></html>

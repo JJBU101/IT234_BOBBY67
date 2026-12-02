@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📊 Dashboard ภาพรวมระบบ</h1>
+<div class="grid" style="margin-bottom:18px">
+  {% for key, t in tables.items() %}<div class="stat"><b>{{ counts[key] }}</b><span>{{ t.title }}</span></div>{% endfor %}
+</div>
+<div class="two">
+  <div class="card"><h2>สถานะการแจ้งซ่อม</h2>
+    <table>{% for s in by_status %}<tr><td><span class="badge b-{{ s.status }}">{{ s.status }}</span></td>
+      <td><span class="bar" style="width:{{ s.n * 30 }}px"></span> {{ s.n }}</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>จำนวนแจ้งซ่อมแยกตามแผนก</h2>
+    <table>{% for d in by_dept %}<tr><td>{{ d.dept_name }}</td><td><span class="bar" style="width:{{ d.n * 30 }}px"></span> {{ d.n }}</td></tr>{% endfor %}</table></div>
+</div>
+<div class="two">
+  <div class="card"><h2>ครุภัณฑ์ที่แจ้งซ่อมบ่อยที่สุด</h2>
+    <table><tr><th>ครุภัณฑ์</th><th>ห้อง</th><th>ครั้ง</th></tr>
+    {% for a in top_assets %}<tr><td>{{ a.asset_name }}</td><td>{{ a.room_name }}</td><td>{{ a.n }}</td></tr>{% endfor %}</table></div>
+  <div class="card"><h2>รายการแจ้งซ่อมล่าสุด</h2>
+    <table><tr><th>ครุภัณฑ์</th><th>ผู้แจ้ง</th><th>สถานะ</th></tr>
+    {% for r in recent %}<tr><td>{{ r['ครุภัณฑ์'] }}</td><td>{{ r['ผู้แจ้ง'] }}</td><td><span class="badge b-{{ r['สถานะ'] }}">{{ r['สถานะ'] }}</span></td></tr>{% endfor %}</table></div>
+</div>
+{% endblock %}
